@@ -1,0 +1,8 @@
+class Solution:
+    def lengthOfLIS(self, nums: List[int]) -> int:
+        res = [1] * len(nums)
+        for i in range(len(nums)-1,-1,-1):
+            for j in range(1,len(nums) - i):
+                if nums[i+j] > nums[i]:
+                    res[i] = max(res[i+j] +1 ,res[i])
+        return max(res)
